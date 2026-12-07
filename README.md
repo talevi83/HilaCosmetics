@@ -56,7 +56,6 @@ npm run preview
 │   │   ├── clinic-ambiance.jpg
 │   │   ├── hero-ambiance.jpg
 │   │   └── hila-portrait.jpg
-│   ├── _redirects          # SPA fallback rule for static hosts (Netlify/Cloudflare Pages)
 │   └── favicon.svg
 ├── src/
 │   ├── components/
@@ -68,12 +67,13 @@ npm run preview
 │   ├── data/               # Business info, treatments, testimonials, FAQ, Before/After cases, finder logic
 │   ├── pages/              # HomePage + compliance/readiness subpages
 │   └── types/              # TypeScript interfaces
-└── index.html              # Fonts, SEO/Open Graph meta tags, and BeautySalon JSON-LD
+├── index.html              # Fonts, SEO/Open Graph meta tags, and BeautySalon JSON-LD
+└── wrangler.jsonc          # Cloudflare Workers static assets & SPA routing config
 ```
 
 ## Deployment & Pre-Launch Checklist
 
-Building via `npm run build` outputs a static bundle to `dist/` (with `public/_redirects` included for client-side routing). Before pointing a production domain live:
+Building via `npm run build` outputs a static bundle to `dist/` (deployed to Cloudflare Workers with SPA fallback configured in `wrangler.jsonc`). Before pointing a production domain live:
 
 1. **Legal Review:** Have a licensed Israeli attorney review `/accessibility`, `/privacy-policy`, and `/terms` (`TODO` banners are included in code).
 2. **Physical Accessibility Details:** Fill the `[להשלמה]` building entrance/elevator/restroom fields in `src/pages/AccessibilityPage.tsx`.
