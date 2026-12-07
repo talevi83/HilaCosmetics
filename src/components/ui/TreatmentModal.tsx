@@ -1,0 +1,172 @@
+import React, { useEffect, useRef } from 'react';
+import { CheckCircle2, Clock, MessageCircle, ShieldAlert, Sparkles, X } from 'lucide-react';
+import { Treatment } from '../../types';
+import { buildWhatsAppUrl } from '../../data/business';
+
+interface TreatmentModalProps {
+  treatment: Treatment | null;
+  onClose: () => void;
+}
+
+export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClose }) => {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!treatment) return;
+
+    const previousFocused = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      previousFocused?.focus();
+    };
+  }, [treatment, onClose]);
+
+  if (!treatment) return null;
+
+  const whatsappUrl = buildWhatsAppUrl(treatment.whatsappMessage);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-charcoal/55 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="treatment-modal-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-alabaster border border-champagne shadow-editorial p-6 sm:p-8 text-start">
+        <div className="flex items-start justify-between gap-4 pb-5 border-b border-champagne">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex items-center rounded-full bg-linen border border-champagne px-3 py-1 text-xs font-medium text-bronze-dark">
+                {treatment.categoryLabel}
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs text-graphite">
+                <Clock className="h-3.5 w-3.5 text-bronze-dark" aria-hidden="true" />
+                {treatment.duration}
+              </span>
+            </div>
+            <h3
+              id="treatment-modal-title"
+              className="font-editorial text-2xl sm:text-3xl font-bold text-charcoal"
+            >
+              {treatment.title}
+            </h3>
+            <p className="text-sm sm:text-base text-graphite mt-1">{treatment.subtitle}</p>
+          </div>
+
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="סגירת פרטי הטיפול"
+            className="rounded-full bg-white border border-champagne p-2 text-charcoal hover:border-bronze transition-colors shrink-0"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="py-6 space-y-6">
+          {/* What it is */}
+          <section aria-label="מהו הטיפול">
+            <h4 className="font-editorial text-lg font-bold text-charcoal mb-2">מה כולל הטיפול?</h4>
+            <p className="text-sm sm:text-base leading-relaxed text-graphite">
+              {treatment.whatItIs}
+            </p>
+          </section>
+
+          {/* Who it is for */}
+          <section aria-label="למי הטיפול מתאים" className="rounded-2xl bg-white border border-champagne p-5">
+            <h4 className="font-editorial text-lg font-bold text-charcoal mb-3 flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-bronze-dark" aria-hidden="true" />
+              <span>למי הטיפול מתאים?</span>
+            </h4>
+            <ul className="space-y-2 text-sm text-graphite">
+              {treatment.whoItIsFor.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* What to expect */}
+          <section aria-label="מהלך הטיפול בקליניקה">
+            <h4 className="font-editorial text-lg font-bold text-charcoal mb-3">מהלך המפגש בקליניקה</h4>
+            <ol className="space-y-2.5 text-sm text-graphite">
+              {treatment.whatToExpect.map((step, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-linen border border-champagne text-xs font-semibold text-bronze-dark">
+                    {idx + 1}
+                  </span>
+                  <span className="pt-0.5">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Pre and Post Care Tips */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <section className="rounded-2xl bg-white border border-champagne p-4">
+              <h4 className="font-semibold text-sm text-charcoal mb-2.5">לפני הטיפול</h4>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-graphite list-disc ps-4">
+                {treatment.preCareTips.map((tip, idx) => (
+                  <li key={idx}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+            <section className="rounded-2xl bg-white border border-champagne p-4">
+              <h4 className="font-semibold text-sm text-charcoal mb-2.5">אחרי הטיפול</h4>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-graphite list-disc ps-4">
+                {treatment.postCareTips.map((tip, idx) => (
+                  <li key={idx}>{tip}</li>
+                ))}
+              </ul>
+            </section>
+          </div>
+
+          <p className="flex items-start gap-2 text-xs text-graphite bg-linen/70 rounded-xl p-3 border border-champagne">
+            <ShieldAlert className="h-4 w-4 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
+            <span>
+              הפרוטוקול מותאם אישית במקום לאחר אבחון מצב העור. הטיפול קוסמטי ואינו מחליף אבחון או טיפול רפואי.
+            </span>
+          </p>
+        </div>
+
+        <div className="pt-5 border-t border-champagne flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors shadow-sm"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>לתיאום {treatment.title} בוואטסאפ</span>
+          </a>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center justify-center rounded-full border border-champagne bg-white px-5 py-3 text-sm font-medium text-charcoal hover:border-bronze transition-colors"
+          >
+            חזרה לכל הטיפולים
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

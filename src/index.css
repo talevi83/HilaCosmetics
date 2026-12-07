@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #1C1A19;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    font-family: 'Assistant', 'Heebo', sans-serif;
+    background-color: #FAF8F5;
+    color: #1C1A19;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7A5B4B;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  background-color: #1C1A19;
+  color: #FAF8F5;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  box-shadow: 0 10px 25px rgba(28, 26, 25, 0.25);
+  z-index: 100;
+}
+
+/* Accessibility Toolbar state classes on <html> */
+html.a11y-font-lg {
+  font-size: 112.5%;
+}
+
+html.a11y-font-xl {
+  font-size: 125%;
+}
+
+html.a11y-high-contrast body,
+html.a11y-high-contrast section,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast main {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast .bg-charcoal {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.a11y-high-contrast [class*='border-champagne'],
+html.a11y-high-contrast [class*='border-bronze'] {
+  border-color: #000000 !important;
+}
+
+html.a11y-high-contrast .text-graphite,
+html.a11y-high-contrast .text-bronze-dark {
+  color: #000000 !important;
+}
+
+html.a11y-highlight-links a,
+html.a11y-highlight-links button {
+  text-decoration: underline !important;
+  text-underline-offset: 4px !important;
+  outline: 1.5px dashed #7A5B4B !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-reduce-motion,
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
