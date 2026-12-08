@@ -11,7 +11,7 @@ const HIGHLIGHTS = [
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" aria-labelledby="about-heading" className="py-16 sm:py-24 bg-white border-y border-champagne">
+    <section id="about" aria-labelledby="about-heading" className="py-12 sm:py-24 bg-white border-y border-champagne">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Visual Column */}
@@ -28,8 +28,8 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-alabaster border border-champagne p-3.5 sm:p-4 flex items-center justify-between gap-4">
-              <div className="text-start">
+            <div className="rounded-2xl bg-alabaster border border-champagne p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4">
+              <div className="text-start min-w-0">
                 <p className="text-xs font-semibold text-bronze-dark">המייסדת והמטפלת</p>
                 <p className="font-editorial text-lg font-bold text-charcoal">הילה לוי</p>
                 <p className="text-xs text-graphite">
@@ -39,7 +39,7 @@ export const AboutSection: React.FC = () => {
               <img
                 src="/images/clinic-ambiance.jpg"
                 alt="חדר הטיפולים הפרטי והרגוע בקליניקה של הילה לוי ברמת גן"
-                className="h-16 w-24 rounded-xl object-cover border border-champagne shrink-0"
+                className="h-14 w-20 sm:h-16 sm:w-24 rounded-xl object-cover border border-champagne shrink-0"
                 loading="lazy"
                 decoding="async"
               />
@@ -100,7 +100,7 @@ export const AboutSection: React.FC = () => {
                 href={buildWhatsAppUrl('היי הילה, קראתי עלייך באתר ואשמח לתאם שיחת ייעוץ או אבחון עור בקליניקה.')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors"
               >
                 לשיחת ייעוץ אישית עם הילה
               </a>

@@ -17,7 +17,7 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({ onSelectTr
       : TREATMENTS.filter((item) => item.category === activeCategory);
 
   return (
-    <section id="treatments" aria-labelledby="treatments-heading" className="py-16 sm:py-24 bg-alabaster">
+    <section id="treatments" aria-labelledby="treatments-heading" className="py-12 sm:py-24 bg-alabaster">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl text-start">
@@ -65,10 +65,10 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({ onSelectTr
           {filteredTreatments.map((treatment) => (
             <article
               key={treatment.id}
-              className="group rounded-3xl bg-white border border-champagne p-6 sm:p-7 shadow-soft hover:border-bronze transition-all flex flex-col justify-between text-start"
+              className="group rounded-3xl bg-white border border-champagne p-5 sm:p-7 shadow-soft hover:border-bronze transition-all flex flex-col justify-between text-start"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span className="inline-flex items-center rounded-full bg-linen border border-champagne px-3 py-1 text-xs font-medium text-bronze-dark">
                     {treatment.categoryLabel}
                   </span>
@@ -98,7 +98,7 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({ onSelectTr
                   <button
                     type="button"
                     onClick={() => onSelectTreatment(treatment)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-alabaster border border-champagne px-4 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:border-charcoal transition-colors"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-alabaster border border-champagne px-4 py-2.5 text-xs sm:text-sm font-semibold text-charcoal hover:border-charcoal transition-colors"
                   >
                     <span>פירוט מלא והנחיות</span>
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -108,7 +108,7 @@ export const TreatmentsSection: React.FC<TreatmentsSectionProps> = ({ onSelectTr
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`לתיאום ${treatment.title} בוואטסאפ`}
-                    className="inline-flex items-center justify-center rounded-full bg-charcoal p-2.5 text-alabaster hover:bg-bronze-dark transition-colors"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-charcoal text-alabaster hover:bg-bronze-dark transition-colors"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   </a>

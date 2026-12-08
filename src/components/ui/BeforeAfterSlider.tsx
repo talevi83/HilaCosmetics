@@ -57,7 +57,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
   return (
     <article className="w-full rounded-3xl bg-white border border-champagne overflow-hidden shadow-soft flex flex-col">
       {hasComposite ? (
-        <div className="relative h-72 sm:h-80 overflow-hidden bg-linen">
+        <div className="relative h-64 sm:h-80 overflow-hidden bg-linen">
           <img
             src={item.compositeImage}
             alt={item.compositeAlt ?? item.title}
@@ -86,7 +86,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
           aria-valuemin={8}
           aria-valuemax={92}
           aria-valuenow={position}
-          className="relative h-72 sm:h-80 select-none touch-none cursor-ew-resize overflow-hidden bg-linen focus-visible:outline-none"
+          className="relative h-64 sm:h-80 select-none touch-none cursor-ew-resize overflow-hidden bg-linen focus-visible:outline-none"
         >
         {/* AFTER Layer (full width underneath) */}
         {hasImages ? (
@@ -152,14 +152,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
           className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_10px_rgba(28,26,25,0.4)]"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-10 w-10 rounded-full bg-charcoal text-alabaster border-2 border-white shadow-md flex items-center justify-center">
+          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-11 w-11 rounded-full bg-charcoal text-alabaster border-2 border-white shadow-md flex items-center justify-center">
             <MoveHorizontal className="h-4 w-4" aria-hidden="true" />
           </div>
         </div>
       </div>
       )}
 
-      <div className="p-6 flex-1 flex flex-col justify-between text-start">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between text-start">
         <div>
           <span className="inline-block text-xs font-semibold text-bronze-dark mb-1.5">
             {item.sessionsLabel}

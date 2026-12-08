@@ -48,7 +48,7 @@ export const TreatmentFinder: React.FC<TreatmentFinderProps> = ({ onSelectTreatm
     <section
       id="finder"
       aria-labelledby="finder-heading"
-      className="py-16 sm:py-20 bg-linen/70 border-y border-champagne"
+      className="py-12 sm:py-20 bg-linen/70 border-y border-champagne"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -64,7 +64,7 @@ export const TreatmentFinder: React.FC<TreatmentFinderProps> = ({ onSelectTreatm
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white border border-champagne shadow-editorial p-6 sm:p-10">
+        <div className="rounded-3xl bg-white border border-champagne shadow-editorial p-5 sm:p-10">
           {/* Progress Bar */}
           <div className="mb-8">
             <div className="flex items-center justify-between text-xs font-medium text-graphite mb-2">
@@ -126,7 +126,7 @@ export const TreatmentFinder: React.FC<TreatmentFinderProps> = ({ onSelectTreatm
               </div>
 
               {stepIndex > 0 && (
-                <div className="mt-6 flex items-center justify-between pt-4 border-t border-champagne">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-champagne">
                   <button
                     type="button"
                     onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
@@ -180,14 +180,14 @@ export const TreatmentFinder: React.FC<TreatmentFinderProps> = ({ onSelectTreatm
                   </button>
                 </div>
 
-                <div className="pt-3 border-t border-champagne flex items-center justify-between">
+                <div className="pt-3 border-t border-champagne flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <p className="text-xs text-graphite">
                     ההמלצה הינה ראשונית בלבד; התאמה סופית תיקבע באבחון אישי בקליניקה.
                   </p>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze-dark hover:underline shrink-0 ms-4"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze-dark hover:underline shrink-0 self-start sm:self-auto"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>מילוי מחדש</span>

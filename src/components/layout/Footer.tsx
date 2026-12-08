@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-charcoal text-alabaster border-t border-bronze/25 pb-24 md:pb-12 pt-16">
+    <footer className="bg-charcoal text-alabaster border-t border-bronze/25 pb-[calc(8.5rem+env(safe-area-inset-bottom))] md:pb-12 pt-12 sm:pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           {/* Brand Column */}
@@ -165,7 +165,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-champagne/70">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-champagne/70 text-center sm:text-start">
           <p>
             © {currentYear} {BUSINESS_INFO.hebrewName} ({BUSINESS_INFO.brandWordmark}). כל הזכויות שמורות.
           </p>

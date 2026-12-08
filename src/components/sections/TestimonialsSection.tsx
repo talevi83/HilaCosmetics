@@ -20,7 +20,7 @@ export const TestimonialsSection: React.FC = () => {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="py-16 sm:py-24 bg-linen/70 border-y border-champagne"
+      className="py-12 sm:py-24 bg-linen/70 border-y border-champagne"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -63,7 +63,7 @@ export const TestimonialsSection: React.FC = () => {
 
         {/* Active Testimonial Carousel Card */}
         <div
-          className="rounded-3xl bg-white border border-champagne shadow-editorial p-6 sm:p-10 lg:p-12"
+          className="rounded-3xl bg-white border border-champagne shadow-editorial p-5 sm:p-10 lg:p-12"
           aria-live="polite"
         >
           <div className="flex items-start justify-between gap-4 mb-6">
@@ -82,7 +82,7 @@ export const TestimonialsSection: React.FC = () => {
             </div>
           </div>
 
-          <blockquote className="font-editorial text-xl sm:text-2xl lg:text-[1.65rem] text-charcoal leading-relaxed mb-8 min-h-[110px]">
+          <blockquote className="font-editorial text-lg sm:text-2xl lg:text-[1.65rem] text-charcoal leading-relaxed mb-6 sm:mb-8 min-h-0 sm:min-h-[110px]">
             &ldquo;{current.quote}&rdquo;
           </blockquote>
 
@@ -95,8 +95,8 @@ export const TestimonialsSection: React.FC = () => {
             </div>
 
             {/* Carousel Controls */}
-            <div className="flex items-center justify-between sm:justify-end gap-4">
-              <div className="flex items-center gap-2" role="tablist" aria-label="בחירת המלצה">
+            <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4">
+              <div className="flex items-center gap-1" role="tablist" aria-label="בחירת המלצה">
                 {TESTIMONIALS.map((item, idx) => {
                   const selected = idx === activeIndex;
                   return (
@@ -107,10 +107,14 @@ export const TestimonialsSection: React.FC = () => {
                       aria-selected={selected}
                       aria-label={`הצג המלצה של ${item.author}`}
                       onClick={() => setActiveIndex(idx)}
-                      className={`h-2.5 rounded-full transition-all ${
-                        selected ? 'w-7 bg-charcoal' : 'w-2.5 bg-champagne hover:bg-bronze'
-                      }`}
-                    />
+                      className="inline-flex h-8 px-1 items-center justify-center"
+                    >
+                      <span
+                        className={`block h-2.5 rounded-full transition-all ${
+                          selected ? 'w-7 bg-charcoal' : 'w-2.5 bg-champagne hover:bg-bronze'
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>
@@ -120,7 +124,7 @@ export const TestimonialsSection: React.FC = () => {
                   type="button"
                   onClick={handlePrev}
                   aria-label="המלצה קודמת"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne bg-alabaster text-charcoal hover:border-bronze transition-colors"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-champagne bg-alabaster text-charcoal hover:border-bronze transition-colors"
                 >
                   <ChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -128,7 +132,7 @@ export const TestimonialsSection: React.FC = () => {
                   type="button"
                   onClick={handleNext}
                   aria-label="המלצה הבאה"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-champagne bg-alabaster text-charcoal hover:border-bronze transition-colors"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-champagne bg-alabaster text-charcoal hover:border-bronze transition-colors"
                 >
                   <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>

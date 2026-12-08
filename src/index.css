@@ -7,6 +7,17 @@
     scroll-behavior: smooth;
     background-color: #FAF8F5;
     color: #1C1A19;
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  @media (min-width: 640px) {
+    section[id] {
+      scroll-margin-top: 5.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -63,7 +74,8 @@ html.a11y-high-contrast body,
 html.a11y-high-contrast section,
 html.a11y-high-contrast header,
 html.a11y-high-contrast footer,
-html.a11y-high-contrast main {
+html.a11y-high-contrast main,
+html.a11y-high-contrast [role='dialog'] {
   background-color: #FFFFFF !important;
   color: #000000 !important;
 }

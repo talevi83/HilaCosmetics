@@ -10,7 +10,7 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className="py-16 sm:py-24 bg-white">
+    <section id="faq" aria-labelledby="faq-heading" className="py-12 sm:py-24 bg-white">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold tracking-wider text-bronze-dark uppercase">
@@ -39,7 +39,7 @@ export const FaqSection: React.FC = () => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggleItem(item.id)}
-                    className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-start font-editorial text-lg sm:text-xl font-bold text-charcoal hover:bg-linen/60 transition-colors"
+                    className="w-full flex items-center justify-between gap-4 p-4 sm:p-6 text-start font-editorial text-base sm:text-xl font-bold text-charcoal hover:bg-linen/60 transition-colors"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
@@ -55,7 +55,7 @@ export const FaqSection: React.FC = () => {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 text-sm sm:text-base text-graphite leading-relaxed border-t border-champagne/60"
+                    className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 text-sm sm:text-base text-graphite leading-relaxed border-t border-champagne/60"
                   >
                     {item.answer.replace(/<!--[\s\S]*?-->/g, '').trim()}
                   </div>

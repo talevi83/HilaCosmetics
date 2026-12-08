@@ -5,7 +5,7 @@ import { BeforeAfterSlider } from '../ui/BeforeAfterSlider';
 
 export const BeforeAfterSection: React.FC = () => {
   return (
-    <section id="before-after" aria-labelledby="before-after-heading" className="py-16 sm:py-24 bg-alabaster">
+    <section id="before-after" aria-labelledby="before-after-heading" className="py-12 sm:py-24 bg-alabaster">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold tracking-wider text-bronze-dark uppercase">

@@ -36,7 +36,7 @@ export const TermsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-6 sm:p-10 space-y-7 text-sm sm:text-base text-graphite leading-relaxed">
+        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-5 sm:p-10 space-y-7 text-sm sm:text-base text-graphite leading-relaxed">
           <section className="space-y-2.5">
             <h2 className="font-editorial text-2xl font-bold text-charcoal">
               1. כללי ושימוש באתר

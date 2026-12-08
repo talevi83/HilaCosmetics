@@ -51,7 +51,7 @@ export const ContactSection: React.FC = () => {
   }.${message ? ` הערה: ${message}` : ''}`;
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-16 sm:py-24 bg-alabaster border-t border-champagne">
+    <section id="contact" aria-labelledby="contact-heading" className="py-12 sm:py-24 bg-alabaster border-t border-champagne">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold tracking-wider text-bronze-dark uppercase">
@@ -67,7 +67,7 @@ export const ContactSection: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Contact Form Card */}
-          <div className="lg:col-span-6 rounded-3xl bg-white border border-champagne shadow-soft p-6 sm:p-8 text-start">
+          <div className="lg:col-span-6 rounded-3xl bg-white border border-champagne shadow-soft p-5 sm:p-8 text-start">
             {!submitted ? (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div>
@@ -101,7 +101,7 @@ export const ContactSection: React.FC = () => {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="לדוגמה: נועה כהן"
-                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-sm text-charcoal placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-base sm:text-sm text-charcoal placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -119,7 +119,7 @@ export const ContactSection: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="054-000-0000"
-                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-sm text-charcoal text-end placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-base sm:text-sm text-charcoal text-end placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -132,7 +132,7 @@ export const ContactSection: React.FC = () => {
                     name="treatmentInterest"
                     value={treatmentInterest}
                     onChange={(e) => setTreatmentInterest(e.target.value)}
-                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-sm text-charcoal focus:border-bronze-dark focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-base sm:text-sm text-charcoal focus:border-bronze-dark focus:bg-white focus:outline-none"
                   >
                     <option value="">בחרי טיפול או ייעוץ כללי</option>
                     {TREATMENTS.map((treatment) => (
@@ -154,7 +154,7 @@ export const ContactSection: React.FC = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="ספרי בקצרה מה מעסיק את העור שלך או מתי נוח לך לחזור אלייך..."
-                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-sm text-charcoal placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-champagne bg-alabaster/70 px-4 py-3 text-base sm:text-sm text-charcoal placeholder:text-graphite/60 focus:border-bronze-dark focus:bg-white focus:outline-none"
                   />
                 </div>
 
@@ -231,7 +231,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Location & Direct Channels Column */}
           <div className="lg:col-span-6 space-y-6 text-start">
-            <div className="rounded-3xl bg-white border border-champagne shadow-soft p-6 sm:p-8 space-y-5">
+            <div className="rounded-3xl bg-white border border-champagne shadow-soft p-5 sm:p-8 space-y-5">
               <h3 className="font-editorial text-2xl font-bold text-charcoal">
                 מיקום, שעות פעילות וניווט
               </h3>
@@ -239,28 +239,28 @@ export const ContactSection: React.FC = () => {
               <ul className="space-y-4 text-sm sm:text-base">
                 <li className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-charcoal">כתובת הקליניקה</p>
-                    <p className="text-graphite">{BUSINESS_INFO.address.full}</p>
+                    <p className="text-graphite break-words">{BUSINESS_INFO.address.full}</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Car className="h-5 w-5 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-charcoal">חניה</p>
                     <p className="text-graphite">{BUSINESS_INFO.parkingNote}</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-charcoal">שעות פעילות</p>
                     <p className="text-graphite">{BUSINESS_INFO.workingHours}</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="h-5 w-5 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-charcoal">טלפון ווואטסאפ</p>
                     <a
                       href={BUSINESS_INFO.phoneHref}
@@ -273,12 +273,12 @@ export const ContactSection: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="h-5 w-5 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-charcoal">דוא״ל</p>
                     <a
                       href={BUSINESS_INFO.emailHref}
                       dir="ltr"
-                      className="text-bronze-dark font-semibold hover:underline"
+                      className="text-bronze-dark font-semibold hover:underline break-words"
                     >
                       {BUSINESS_INFO.email}
                     </a>
@@ -286,12 +286,12 @@ export const ContactSection: React.FC = () => {
                 </li>
               </ul>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="pt-2 grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
                 <a
                   href={BUSINESS_INFO.navigation.wazeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors"
                 >
                   <Navigation className="h-4 w-4" aria-hidden="true" />
                   <span>ניווט ב-Waze</span>
@@ -300,7 +300,7 @@ export const ContactSection: React.FC = () => {
                   href={buildWhatsAppUrl(BUSINESS_INFO.defaultWhatsappGreeting)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-champagne bg-alabaster px-5 py-2.5 text-sm font-semibold text-charcoal hover:border-bronze transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-champagne bg-alabaster px-5 py-2.5 text-sm font-semibold text-charcoal hover:border-bronze transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-bronze-dark" aria-hidden="true" />
                   <span>וואטסאפ ישיר</span>
@@ -309,7 +309,7 @@ export const ContactSection: React.FC = () => {
                   href={BUSINESS_INFO.navigation.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-champagne bg-white px-5 py-2.5 text-sm font-medium text-graphite hover:border-bronze transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-champagne bg-white px-5 py-2.5 text-sm font-medium text-graphite hover:border-bronze transition-colors"
                 >
                   <span>פתיחה ב-Google Maps</span>
                 </a>

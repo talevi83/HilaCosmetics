@@ -39,8 +39,8 @@ export const HealthDeclarationPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-6 sm:p-10 space-y-6">
-          <div className="flex items-start gap-4 rounded-2xl bg-linen/70 border border-champagne p-5">
+        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-5 sm:p-10 space-y-6">
+          <div className="flex items-start gap-3 sm:gap-4 rounded-2xl bg-linen/70 border border-champagne p-4 sm:p-5">
             <ShieldCheck className="h-6 w-6 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
               <h2 className="font-editorial text-xl font-bold text-charcoal">

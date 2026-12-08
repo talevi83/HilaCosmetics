@@ -17,6 +17,7 @@ export const AccessibilityToolbar: React.FC = () => {
     resetAll,
   } = useAccessibility();
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -28,12 +29,28 @@ export const AccessibilityToolbar: React.FC = () => {
         triggerRef.current?.focus();
       }
     };
+    const handlePointerOutside = (event: MouseEvent | TouchEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerOutside);
+    document.addEventListener('touchstart', handlePointerOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerOutside);
+      document.removeEventListener('touchstart', handlePointerOutside);
+    };
   }, [open]);
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 start-4 md:start-6 z-40">
+    <div
+      ref={containerRef}
+      className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-6 start-3 sm:start-4 md:start-6 ${
+        open ? 'z-50' : 'z-40'
+      }`}
+    >
       {open && (
         <div
           ref={panelRef}
@@ -41,7 +58,7 @@ export const AccessibilityToolbar: React.FC = () => {
           role="dialog"
           aria-modal="false"
           aria-label="תפריט כלי נגישות"
-          className="mb-3 w-72 sm:w-80 rounded-2xl bg-white border border-champagne shadow-editorial p-5 text-start"
+          className="mb-3 w-[min(20rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white border border-champagne shadow-editorial p-4 sm:p-5 text-start"
         >
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-champagne">
             <div className="flex items-center gap-2">

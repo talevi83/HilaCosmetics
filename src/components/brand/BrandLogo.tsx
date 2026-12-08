@@ -13,14 +13,14 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const isFooter = variant === 'footer';
 
   return (
-    <div className="inline-flex items-center gap-3">
+    <div className="inline-flex items-center gap-2 sm:gap-3 min-w-0">
       {/* Minimalist continuous-line face cradled by two slender hands (matching Hila's business card) */}
       <svg
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className={isFooter ? 'h-11 w-11 shrink-0' : 'h-10 w-10 shrink-0'}
+        className={isFooter ? 'h-11 w-11 shrink-0' : 'h-9 w-9 sm:h-10 sm:w-10 shrink-0'}
       >
         <circle
           cx="24"
@@ -99,18 +99,22 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         />
       </svg>
 
-      <div className="flex flex-col text-start">
+      <div className="flex flex-col text-start min-w-0">
         <div dir="ltr" className="flex flex-col leading-none">
           <span
-            className={`font-wordmark tracking-[0.2em] uppercase font-medium ${
-              isFooter ? 'text-xl text-alabaster' : 'text-lg sm:text-xl text-charcoal'
+            className={`font-wordmark uppercase font-medium ${
+              isFooter
+                ? 'text-xl tracking-[0.2em] text-alabaster'
+                : 'text-base sm:text-xl tracking-[0.14em] sm:tracking-[0.2em] text-charcoal'
             }`}
           >
             {BUSINESS_INFO.brandWordmark}
           </span>
           <span
-            className={`font-sans text-[9px] tracking-[0.26em] uppercase mt-1 ${
-              isFooter ? 'text-champagne/80' : 'text-bronze-dark'
+            className={`font-sans uppercase ${
+              isFooter
+                ? 'text-[9px] tracking-[0.26em] mt-1 text-champagne/80'
+                : 'text-[8px] sm:text-[9px] tracking-[0.18em] sm:tracking-[0.26em] mt-0.5 sm:mt-1 text-bronze-dark'
             }`}
           >
             {BUSINESS_INFO.brandSubtitle}
@@ -118,7 +122,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </div>
         {showHebrewSubtitle && (
           <span
-            className={`text-[11px] font-medium mt-0.5 ${
+            className={`text-[10px] sm:text-[11px] font-medium mt-0.5 truncate ${
               isFooter ? 'text-champagne/90' : 'text-graphite'
             }`}
           >

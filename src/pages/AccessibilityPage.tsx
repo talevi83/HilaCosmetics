@@ -36,7 +36,7 @@ export const AccessibilityPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-6 sm:p-10 space-y-7 text-sm sm:text-base text-graphite leading-relaxed">
+        <div className="rounded-3xl bg-white border border-champagne shadow-soft p-5 sm:p-10 space-y-7 text-sm sm:text-base text-graphite leading-relaxed">
           <section className="space-y-2.5">
             <h2 className="font-editorial text-2xl font-bold text-charcoal">
               מחויבות הקליניקה לנגישות
@@ -98,7 +98,7 @@ export const AccessibilityPage: React.FC = () => {
             </p>
             <div className="rounded-2xl bg-alabaster border border-champagne p-4 space-y-1.5">
               <p><strong>רכזת נגישות:</strong> {BUSINESS_INFO.ownerName}</p>
-              <p className="flex items-center gap-2">
+              <p className="flex flex-wrap items-center gap-2">
                 <Phone className="h-4 w-4 text-bronze-dark" aria-hidden="true" />
                 <span>טלפון ווואטסאפ:</span>
                 <a href={BUSINESS_INFO.phoneHref} dir="ltr" className="font-semibold text-bronze-dark hover:underline">
