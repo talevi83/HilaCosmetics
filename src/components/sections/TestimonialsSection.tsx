@@ -2,9 +2,14 @@ import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Instagram, Quote, Star } from 'lucide-react';
 import { TESTIMONIALS } from '../../data/testimonials';
 import { BUSINESS_INFO } from '../../data/business';
+import { SITE_CONTENT } from '../../content';
 
 export const TestimonialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+
+  if (TESTIMONIALS.length === 0) return null;
+
+  const safeIndex = activeIndex < TESTIMONIALS.length ? activeIndex : 0;
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
@@ -14,7 +19,8 @@ export const TestimonialsSection: React.FC = () => {
     setActiveIndex((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
   };
 
-  const current = TESTIMONIALS[activeIndex];
+  const current = TESTIMONIALS[safeIndex];
+  const content = SITE_CONTENT.testimonials;
 
   return (
     <section
@@ -26,13 +32,13 @@ export const TestimonialsSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="text-start max-w-xl">
             <span className="text-xs font-semibold tracking-wider text-bronze-dark uppercase">
-              מטופלים ממליצים
+              {content.eyebrow}
             </span>
             <h2 id="testimonials-heading" className="font-editorial text-3xl sm:text-4xl font-bold text-charcoal mt-2">
-              מה אומרים המטופלים של הילה
+              {content.heading}
             </h2>
             <p className="text-sm sm:text-base text-graphite mt-2">
-              ביקורות אמיתיות של לקוחות הקליניקה שעברו תהליכי שיקום עור, אקנה ופוסט-אקנה.
+              {content.subtitle}
             </p>
           </div>
 
@@ -45,7 +51,8 @@ export const TestimonialsSection: React.FC = () => {
             >
               <Star className="h-3.5 w-3.5 text-bronze-dark fill-bronze-dark" aria-hidden="true" />
               <span>
-                ציון {BUSINESS_INFO.social.easyRating} באיזי ({BUSINESS_INFO.social.easyReviewsCount} ביקורות)
+                {content.easyBadgePrefix} {BUSINESS_INFO.social.easyRating} {content.easyBadgeSuffix} (
+                {BUSINESS_INFO.social.easyReviewsCount} {content.reviewsWord})
               </span>
               <ExternalLink className="h-3 w-3 text-graphite" aria-hidden="true" />
             </a>
@@ -56,7 +63,7 @@ export const TestimonialsSection: React.FC = () => {
               className="inline-flex items-center gap-1.5 rounded-full bg-white border border-champagne px-4 py-2 text-xs sm:text-sm font-medium text-charcoal hover:border-bronze transition-colors"
             >
               <Instagram className="h-3.5 w-3.5 text-bronze-dark" aria-hidden="true" />
-              <span>עוד המלצות ותוצאות באינסטגרם</span>
+              <span>{content.instagramCta}</span>
             </a>
           </div>
         </div>
@@ -98,7 +105,7 @@ export const TestimonialsSection: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4">
               <div className="flex items-center gap-1" role="tablist" aria-label="בחירת המלצה">
                 {TESTIMONIALS.map((item, idx) => {
-                  const selected = idx === activeIndex;
+                  const selected = idx === safeIndex;
                   return (
                     <button
                       key={item.id}

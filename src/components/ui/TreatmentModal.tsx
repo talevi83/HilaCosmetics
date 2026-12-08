@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { CheckCircle2, Clock, MessageCircle, ShieldAlert, Sparkles, X } from 'lucide-react';
 import { Treatment } from '../../types';
 import { buildWhatsAppUrl } from '../../data/business';
+import { SITE_CONTENT } from '../../content';
 
 interface TreatmentModalProps {
   treatment: Treatment | null;
@@ -38,6 +39,7 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
   if (!treatment || typeof document === 'undefined') return null;
 
   const whatsappUrl = buildWhatsAppUrl(treatment.whatsappMessage);
+  const modalContent = SITE_CONTENT.treatments.modal;
 
   return createPortal(
     <div
@@ -62,6 +64,16 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
                 <Clock className="h-3.5 w-3.5 text-bronze-dark" aria-hidden="true" />
                 {treatment.duration}
               </span>
+              {treatment.price && (
+                <span className="inline-flex items-center rounded-full bg-charcoal px-3 py-1 text-xs font-bold text-alabaster whitespace-nowrap">
+                  {treatment.price}
+                </span>
+              )}
+              {treatment.priceNote && (
+                <span className="text-xs font-medium text-bronze-dark">
+                  ({treatment.priceNote})
+                </span>
+              )}
             </div>
             <h3
               id="treatment-modal-title"
@@ -86,7 +98,9 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6 space-y-5 sm:space-y-6">
           {/* What it is */}
           <section aria-label="מהו הטיפול">
-            <h4 className="font-editorial text-lg font-bold text-charcoal mb-2">מה כולל הטיפול?</h4>
+            <h4 className="font-editorial text-lg font-bold text-charcoal mb-2">
+              {modalContent.whatItIsTitle}
+            </h4>
             <p className="text-sm sm:text-base leading-relaxed text-graphite">
               {treatment.whatItIs}
             </p>
@@ -96,7 +110,7 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
           <section aria-label="למי הטיפול מתאים" className="rounded-2xl bg-white border border-champagne p-4 sm:p-5">
             <h4 className="font-editorial text-lg font-bold text-charcoal mb-3 flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-bronze-dark" aria-hidden="true" />
-              <span>למי הטיפול מתאים?</span>
+              <span>{modalContent.whoItIsForTitle}</span>
             </h4>
             <ul className="space-y-2 text-sm text-graphite">
               {treatment.whoItIsFor.map((item, idx) => (
@@ -110,7 +124,9 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
 
           {/* What to expect */}
           <section aria-label="מהלך הטיפול בקליניקה">
-            <h4 className="font-editorial text-lg font-bold text-charcoal mb-3">מהלך המפגש בקליניקה</h4>
+            <h4 className="font-editorial text-lg font-bold text-charcoal mb-3">
+              {modalContent.whatToExpectTitle}
+            </h4>
             <ol className="space-y-2.5 text-sm text-graphite">
               {treatment.whatToExpect.map((step, idx) => (
                 <li key={idx} className="flex items-start gap-3">
@@ -126,7 +142,7 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
           {/* Pre and Post Care Tips */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <section className="rounded-2xl bg-white border border-champagne p-4">
-              <h4 className="font-semibold text-sm text-charcoal mb-2.5">לפני הטיפול</h4>
+              <h4 className="font-semibold text-sm text-charcoal mb-2.5">{modalContent.preCareTitle}</h4>
               <ul className="space-y-1.5 text-xs sm:text-sm text-graphite list-disc ps-4">
                 {treatment.preCareTips.map((tip, idx) => (
                   <li key={idx}>{tip}</li>
@@ -134,7 +150,7 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
               </ul>
             </section>
             <section className="rounded-2xl bg-white border border-champagne p-4">
-              <h4 className="font-semibold text-sm text-charcoal mb-2.5">אחרי הטיפול</h4>
+              <h4 className="font-semibold text-sm text-charcoal mb-2.5">{modalContent.postCareTitle}</h4>
               <ul className="space-y-1.5 text-xs sm:text-sm text-graphite list-disc ps-4">
                 {treatment.postCareTips.map((tip, idx) => (
                   <li key={idx}>{tip}</li>
@@ -145,9 +161,7 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
 
           <p className="flex items-start gap-2 text-xs text-graphite bg-linen/70 rounded-xl p-3 border border-champagne">
             <ShieldAlert className="h-4 w-4 text-bronze-dark shrink-0 mt-0.5" aria-hidden="true" />
-            <span>
-              הפרוטוקול מותאם אישית במקום לאחר אבחון מצב העור. הטיפול קוסמטי ואינו מחליף אבחון או טיפול רפואי.
-            </span>
+            <span>{modalContent.disclaimer}</span>
           </p>
         </div>
 
@@ -159,14 +173,16 @@ export const TreatmentModal: React.FC<TreatmentModalProps> = ({ treatment, onClo
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-alabaster hover:bg-bronze-dark transition-colors shadow-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>לתיאום {treatment.title} בוואטסאפ</span>
+            <span>
+              {modalContent.whatsappCtaPrefix} {treatment.title} {modalContent.whatsappCtaSuffix}
+            </span>
           </a>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-champagne bg-white px-5 py-2.5 text-sm font-medium text-charcoal hover:border-bronze transition-colors"
           >
-            חזרה לכל הטיפולים
+            {modalContent.backButton}
           </button>
         </div>
       </div>

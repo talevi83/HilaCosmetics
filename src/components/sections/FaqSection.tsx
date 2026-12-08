@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS } from '../../data/faq';
+import { SITE_CONTENT } from '../../content';
 
 export const FaqSection: React.FC = () => {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
+  const content = SITE_CONTENT.faq;
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -14,10 +16,10 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-semibold tracking-wider text-bronze-dark uppercase">
-            כל מה שחשוב לדעת
+            {content.eyebrow}
           </span>
           <h2 id="faq-heading" className="font-editorial text-3xl sm:text-4xl font-bold text-charcoal mt-2">
-            שאלות נפוצות לפני ההגעה לקליניקה
+            {content.heading}
           </h2>
         </div>
 

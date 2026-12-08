@@ -4,15 +4,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../../data/business';
+import { SITE_CONTENT } from '../../content';
 
-const NAV_LINKS = [
-  { label: 'אודות', hash: '#about' },
-  { label: 'טיפולים', hash: '#treatments' },
-  { label: 'לפני ואחרי', hash: '#before-after' },
-  { label: 'המלצות', hash: '#testimonials' },
-  { label: 'שאלות נפוצות', hash: '#faq' },
-  { label: 'צור קשר', hash: '#contact' },
-];
+const { navLinks, mobileHealthDeclarationLabel, ctaDesktop, ctaMobile } = SITE_CONTENT.header;
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -97,7 +91,7 @@ export const Header: React.FC = () => {
           </Link>
 
           <nav aria-label="ניווט ראשי" className="hidden lg:flex items-center gap-7">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <Link
                 key={item.hash}
                 to={`/${item.hash}`}
@@ -124,7 +118,7 @@ export const Header: React.FC = () => {
               className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-alabaster hover:bg-bronze-dark transition-colors shadow-sm"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>לתיאום ייעוץ / תור</span>
+              <span>{ctaDesktop}</span>
             </a>
           </div>
 
@@ -178,7 +172,7 @@ export const Header: React.FC = () => {
 
               <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-2">
                 <nav aria-label="קישורי ניווט במובייל" className="flex flex-col divide-y divide-champagne">
-                  {NAV_LINKS.map((item) => (
+                  {navLinks.map((item) => (
                     <Link
                       key={item.hash}
                       to={`/${item.hash}`}
@@ -196,7 +190,7 @@ export const Header: React.FC = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="min-h-[48px] py-3.5 text-base font-medium text-graphite hover:text-bronze-dark transition-colors flex items-center justify-between"
                   >
-                    <span>הצהרת בריאות (בקרוב)</span>
+                    <span>{mobileHealthDeclarationLabel}</span>
                   </Link>
                 </nav>
               </div>
@@ -209,7 +203,7 @@ export const Header: React.FC = () => {
                   className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm sm:text-base font-medium text-alabaster hover:bg-bronze-dark transition-colors"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>לתיאום ייעוץ / תור בוואטסאפ</span>
+                  <span>{ctaMobile}</span>
                 </a>
                 <a
                   href={BUSINESS_INFO.phoneHref}

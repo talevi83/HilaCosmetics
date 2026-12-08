@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hilalevi-cosmetics.co.il/sitemap.xml

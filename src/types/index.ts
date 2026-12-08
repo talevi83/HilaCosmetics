@@ -8,6 +8,8 @@ export interface Treatment {
   category: Exclude<TreatmentCategory, 'all'>;
   categoryLabel: string;
   duration: string;
+  price?: string;
+  priceNote?: string;
   badge?: string;
   shortDescription: string;
   whatItIs: string;
@@ -64,4 +66,20 @@ export interface FinderRecommendation {
   treatment: Treatment;
   reason: string;
   whatsappMessage: string;
+}
+
+export interface PriceListItem {
+  id: string;
+  title: string;
+  details?: string[];
+  price: string;
+  secondaryPriceLabel?: string;
+  secondaryPrice?: string;
+  treatmentId?: string;
+}
+
+export interface PriceListGroup {
+  id: string;
+  title: string;
+  items: PriceListItem[];
 }

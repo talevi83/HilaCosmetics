@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { MoveHorizontal } from 'lucide-react';
 import { BeforeAfterCase } from '../../types';
+import { SITE_CONTENT } from '../../content';
 
 interface BeforeAfterSliderProps {
   item: BeforeAfterCase;
@@ -12,6 +13,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
   const isDraggingRef = useRef(false);
   const hasImages = Boolean(item.beforeImage && item.afterImage);
   const hasComposite = Boolean(item.compositeImage);
+  const { beforeBadge, afterBadge, protocolPrefix } = SITE_CONTENT.beforeAfter;
 
   const updatePositionFromClientX = (clientX: number) => {
     const container = containerRef.current;
@@ -66,10 +68,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
             className="w-full h-full object-cover object-center"
           />
           <span className="pointer-events-none absolute top-3 end-3 rounded-full bg-white/90 backdrop-blur-sm shadow-sm text-charcoal border border-champagne px-3 py-1 text-xs font-medium">
-            לפני
+            {beforeBadge}
           </span>
           <span className="pointer-events-none absolute bottom-3 start-3 rounded-full bg-charcoal/85 backdrop-blur-sm shadow-sm text-alabaster px-3 py-1 text-xs font-medium">
-            אחרי
+            {afterBadge}
           </span>
         </div>
       ) : (
@@ -102,7 +104,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
           <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F5] via-[#F2EBE3] to-[#E9DFD4] grid grid-cols-2 w-full h-full">
             <div className="col-start-1 flex flex-col items-center justify-center pt-12 pb-4 ps-3 pe-6 text-center">
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-bronze/40 bg-white/75 flex items-center justify-center mb-2.5 shadow-sm">
-                <span className="font-editorial text-xs sm:text-sm font-bold text-bronze-dark">אחרי</span>
+                <span className="font-editorial text-xs sm:text-sm font-bold text-bronze-dark">{afterBadge}</span>
               </div>
               <p className="text-xs sm:text-sm font-semibold text-charcoal leading-snug">{item.afterCaption}</p>
               <p className="text-[11px] text-graphite mt-1">מקום לתצלום מאושר (אחרי)</p>
@@ -130,7 +132,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
             <div className="w-full h-full bg-gradient-to-br from-[#E6DDD4] via-[#DDD2C7] to-[#D2C5B8] grid grid-cols-2">
               <div className="col-start-2 flex flex-col items-center justify-center pt-12 pb-4 ps-6 pe-3 text-center">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-charcoal/25 bg-alabaster/75 flex items-center justify-center mb-2.5">
-                  <span className="font-editorial text-xs sm:text-sm font-bold text-charcoal">לפני</span>
+                  <span className="font-editorial text-xs sm:text-sm font-bold text-charcoal">{beforeBadge}</span>
                 </div>
                 <p className="text-xs sm:text-sm font-semibold text-charcoal leading-snug">{item.beforeCaption}</p>
                 <p className="text-[11px] text-graphite mt-1">מקום לתצלום מאושר (לפני)</p>
@@ -141,10 +143,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
 
         {/* Corner Badges */}
         <span className="pointer-events-none absolute top-3 start-3 rounded-full bg-charcoal/85 backdrop-blur-sm shadow-sm text-alabaster px-3 py-1 text-xs font-medium">
-          אחרי
+          {afterBadge}
         </span>
         <span className="pointer-events-none absolute top-3 end-3 rounded-full bg-white/90 backdrop-blur-sm shadow-sm text-charcoal border border-champagne px-3 py-1 text-xs font-medium">
-          לפני
+          {beforeBadge}
         </span>
 
         {/* Divider line & handle */}
@@ -168,7 +170,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({ item }) =>
           <p className="text-sm text-graphite leading-relaxed">{item.summary}</p>
         </div>
         <p className="mt-4 pt-3 border-t border-champagne text-xs font-medium text-charcoal">
-          פרוטוקול: {item.treatmentName}
+          {protocolPrefix} {item.treatmentName}
         </p>
       </div>
     </article>

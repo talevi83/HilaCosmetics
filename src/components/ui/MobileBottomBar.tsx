@@ -1,9 +1,11 @@
 import React from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../../data/business';
+import { SITE_CONTENT } from '../../content';
 
 export const MobileBottomBar: React.FC = () => {
   const whatsappUrl = buildWhatsAppUrl(BUSINESS_INFO.defaultWhatsappGreeting);
+  const { mobileWhatsappLabel, mobileCallLabel } = SITE_CONTENT.floatingCtas;
 
   return (
     <div
@@ -19,14 +21,14 @@ export const MobileBottomBar: React.FC = () => {
           className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-charcoal text-alabaster py-2.5 px-3 text-xs sm:text-sm font-semibold shadow-sm whitespace-nowrap"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>וואטסאפ לייעוץ</span>
+          <span>{mobileWhatsappLabel}</span>
         </a>
         <a
           href={BUSINESS_INFO.phoneHref}
           className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white border border-charcoal/25 text-charcoal py-2.5 px-3 text-xs sm:text-sm font-semibold whitespace-nowrap"
         >
           <Phone className="h-4 w-4 text-bronze-dark shrink-0" aria-hidden="true" />
-          <span>חיוג לקליניקה</span>
+          <span>{mobileCallLabel}</span>
         </a>
       </div>
     </div>

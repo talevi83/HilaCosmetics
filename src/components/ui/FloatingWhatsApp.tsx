@@ -1,6 +1,7 @@
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../../data/business';
+import { SITE_CONTENT } from '../../content';
 
 export const FloatingWhatsApp: React.FC = () => {
   const url = buildWhatsAppUrl(BUSINESS_INFO.defaultWhatsappGreeting);
@@ -15,7 +16,7 @@ export const FloatingWhatsApp: React.FC = () => {
     >
       <MessageCircle className="h-5 w-5 text-alabaster shrink-0" aria-hidden="true" />
       <span className="text-sm font-medium whitespace-nowrap">
-        ייעוץ ותור בוואטסאפ
+        {SITE_CONTENT.floatingCtas.desktopWhatsappLabel}
       </span>
     </a>
   );
