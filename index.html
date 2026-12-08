@@ -47,19 +47,20 @@
       rel="stylesheet"
     />
 
-    <!-- Structured Data: BeautySalon & LocalBusiness -->
+    <!-- Structured Data: BeautySalon (LocalBusiness subtype) — TODO: Update the "url" field below once the final custom production domain is connected (if currently deployed on workers.dev) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": ["BeautySalon", "LocalBusiness"],
-        "name": "הילה לוי קוסמטיקה מתקדמת",
+        "@type": "BeautySalon",
+        "name": "הילה לוי קוסמטיקה מתקדמת | HÌLA LEVÌ",
         "alternateName": "HÌLA LEVÌ – COSMETOLOGY & CARE",
+        "url": "https://hilalevi-cosmetics.co.il/",
+        "description": "קליניקה פרטית ברמת גן המתמחה בפתרון בעיות עור, טיפולי אקנה פעיל, שיקום צלקות פוסט-אקנה ואבחון מקצועי בשילוב תכשירי BIOFOR. לנשים וגברים.",
         "founder": {
           "@type": "Person",
           "name": "הילה לוי",
           "image": "/images/hila-portrait.jpg"
         },
-        "description": "מומחית לפתרון בעיות עור | מתמחה בטיפולי אקנה ופוסט-אקנה | קליניקה פרטית ברמת גן | תוצאות כבר מהטיפול הראשון",
         "telephone": "+972-54-555-2231",
         "email": "hilla273@gmail.com",
         "priceRange": "$$",
@@ -72,11 +73,16 @@
           "postalCode": "5227401",
           "addressCountry": "IL"
         },
-        "openingHoursSpecification": [
+        "additionalProperty": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "description": "קבלה בתיאום מראש בלבד"
+            "@type": "PropertyValue",
+            "name": "שעות פעילות",
+            "value": "קבלה בתיאום מראש בלבד"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "חניה",
+            "value": "חניה חינם בצמוד לקליניקה"
           }
         ],
         "amenityFeature": [
