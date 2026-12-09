@@ -67,19 +67,3 @@ export interface FinderRecommendation {
   reason: string;
   whatsappMessage: string;
 }
-
-export interface PriceListItem {
-  id: string;
-  title: string;
-  details?: string[];
-  price: string;
-  secondaryPriceLabel?: string;
-  secondaryPrice?: string;
-  treatmentId?: string;
-}
-
-export interface PriceListGroup {
-  id: string;
-  title: string;
-  items: PriceListItem[];
-}
